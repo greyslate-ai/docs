@@ -32,7 +32,7 @@ GET /v1/metrics/daily?since=2026-11-01&kinds=dev.agent.run,ai.request&by=actor
 }
 ```
 
-`n` is how many events. `minutes` adds up each event's `attrs.minutes` (Orchid's estimate on `work.task`) or `attrs.minutes_saved` (your figure on `dev.agent.run`). `cost_usd` adds up each event's `attrs.cost_usd`: Orchid's price on `ai.request`, your own figure on `dev.*` kinds. The two kinds of figure are never mixed in one row: read the row's kind.
+`n` is how many events. `minutes` adds up each event's `attrs.minutes` (Greyslate's estimate on `work.task`) or `attrs.minutes_saved` (your figure on `dev.agent.run`). `cost_usd` adds up each event's `attrs.cost_usd`: Greyslate's price on `ai.request`, your own figure on `dev.*` kinds. The two kinds of figure are never mixed in one row: read the row's kind.
 
 ## Agents
 
@@ -87,6 +87,6 @@ GET /v1/agents/{agent}?days=30
 
 One agent also has `results`: its runs measured as tasks, the same figures as an AI employee's ([how](/send/agents#how-runs-are-measured)). `with` is the agent; `without` is the same kind of work done in your firm with no agent; `variant` appears when runs carry one. `no_feedback` is how many runs had no feedback and so are left out of acceptance; `for_nobody`, how many were sent with no person and count to the agent's owner.
 
-Counted cost and routing savings come from model calls your agent made with [`X-Orchid-Agent`](/send/agents#counting-what-model-calls-cost). Reported figures are the ones your runs sent.
+Counted cost and routing savings come from model calls your agent made with [`X-Greyslate-Agent`](/send/agents#counting-what-model-calls-cost). Reported figures are the ones your runs sent.
 
 An agent with no events and no description in the period is a `404`.

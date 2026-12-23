@@ -43,21 +43,21 @@ GET /v1/cost?days=30&group=agent
 ```
 
 - **Spend** is what model calls cost, at the price of the model that served each.
-- **Routing saving** is, for each call `orchid-auto` routed, what your firm's baseline model would have cost minus what it did cost.
+- **Routing saving** is, for each call `greyslate-auto` routed, what your firm's baseline model would have cost minus what it did cost.
 - **Without routing** is spend plus saving: what the same work would have cost on the baseline model.
 
 The numbers above are an illustration.
 
 ### By agent
 
-`group=agent` splits spend and saving by the agent each model call named with [`X-Orchid-Agent`](/send/agents#counting-what-model-calls-cost). Calls with no agent are not in `by`, so `by` adds up to the part of the headline your agents spent.
+`group=agent` splits spend and saving by the agent each model call named with [`X-Greyslate-Agent`](/send/agents#counting-what-model-calls-cost). Calls with no agent are not in `by`, so `by` adds up to the part of the headline your agents spent.
 
 <CodeGroup>
 
 ```python Python
 import httpx
 
-r = httpx.get("https://app.orchid.ac/v1/cost", params={"days": 30, "group": "agent"},
+r = httpx.get("https://app.greyslate.ai/v1/cost", params={"days": 30, "group": "agent"},
               headers={"Authorization": f"Bearer {KEY}"})
 cost = r.json()
 print(f"Spent ${cost['spend_usd']['value']:,.2f}, saved ${cost['routing_saving_usd']['value']:,.2f} "
@@ -67,8 +67,8 @@ for a in cost["by"]:
 ```
 
 ```ts TypeScript
-const r = await fetch("https://app.orchid.ac/v1/cost?days=30&group=agent", {
-  headers: { Authorization: `Bearer ${process.env.ORCHID_KEY}` },
+const r = await fetch("https://app.greyslate.ai/v1/cost?days=30&group=agent", {
+  headers: { Authorization: `Bearer ${process.env.GREYSLATE_KEY}` },
 });
 const cost = await r.json();
 console.log(`Spent $${cost.spend_usd.value}, saved $${cost.routing_saving_usd.value} (${cost.saving_pct}%)`);
@@ -92,7 +92,7 @@ The Impact page's numbers for the whole firm: tasks done with AI, the hours they
 | `by_source` | people's own chats and AI employees, each with its own cost and return |
 | `hourly_usd` | the hourly rate used |
 
-Hours saved are **estimated**: Orchid's model of how long each task would have taken a person. Tasks, cost and corrections are **counted**.
+Hours saved are **estimated**: Greyslate's model of how long each task would have taken a person. Tasks, cost and corrections are **counted**.
 
 ## KPIs
 

@@ -97,7 +97,7 @@ Every event in the period, **oldest first**, as JSON lines (`application/x-ndjso
 ```python
 import httpx, json
 
-with httpx.stream("GET", "https://app.orchid.ac/v1/export/events",
+with httpx.stream("GET", "https://app.greyslate.ai/v1/export/events",
                   params={"since": "2026-10-01T00:00:00Z"},
                   headers={"Authorization": f"Bearer {KEY}"}, timeout=None) as r:
     for line in r.iter_lines():

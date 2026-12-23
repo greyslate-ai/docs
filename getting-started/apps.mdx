@@ -1,9 +1,9 @@
 ---
 title: "Apps"
-description: "What your team builds on Orchid: the five types, what each may send, and what counts as AI work."
+description: "What your team builds on Greyslate: the five types, what each may send, and what counts as AI work."
 ---
 
-Each thing your tech team builds on top of Orchid is an **app**: an agent you run, a system that feeds Orchid, a dashboard that reads from it, an automation that reacts to it. Make one in **Developers › Apps › New app**. Its type decides what it may send, what access it starts with, and how it is counted.
+Each thing your tech team builds on top of Greyslate is an **app**: an agent you run, a system that feeds Greyslate, a dashboard that reads from it, an automation that reacts to it. Make one in **Developers › Apps › New app**. Its type decides what it may send, what access it starts with, and how it is counted.
 
 | Type | For example | It may send | It starts with | Counted as |
 | --- | --- | --- | --- | --- |
@@ -16,13 +16,13 @@ Each thing your tech team builds on top of Orchid is an **app**: an agent you ru
 
 **Only Agents count as AI work.** Only an Agent may send `dev.agent.run`, so a CRM sync never inflates "hours of AI work". A kind an app's type does not send is refused with `400`, naming the type: `Deal desk CRM is a System feed app, which sends system.record, x.*; not dev.agent.run`.
 
-**An Agent is not an AI employee.** AI employees are jobs Orchid runs, step by step and tested before they go live. An Agent app is your own code on your own infrastructure. The organisation shows both, so the firm sees all its AI work in one place. To have Orchid run one of your agents, rebuild it as an AI employee and remove the app.
+**An Agent is not an AI employee.** AI employees are jobs Greyslate runs, step by step and tested before they go live. An Agent app is your own code on your own infrastructure. The organisation shows both, so the firm sees all its AI work in one place. To have Greyslate run one of your agents, rebuild it as an AI employee and remove the app.
 
 ## Where an app lives
 
 - **In the console:** **Developers › Apps**. Each app has an owner (who made it), a team (whose work it is), a type and a status: draft (nothing sent yet), live, or paused.
-- **Its data:** in your firm's own database: its settings, its keys (only their fingerprints), its webhooks, its requests and everything it sent. Nothing about it is on Orchid's own servers.
-- **Its code:** wherever your team runs it. It talks to your firm's Orchid with its key. Orchid does not host it.
+- **Its data:** in your firm's own database: its settings, its keys (only their fingerprints), its webhooks, its requests and everything it sent. Nothing about it is on Greyslate's own servers.
+- **Its code:** wherever your team runs it. It talks to your firm's Greyslate with its key. Greyslate does not host it.
 
 An app's page shows its activity, its [access and keys](/getting-started/keys-and-scopes), its [webhooks](/act/webhooks) with their deliveries, its requests, and its settings. The type and team can be changed there; its keys and what it sent stay.
 

@@ -1,14 +1,14 @@
 ---
 title: "The audit record"
-description: "Put your own agents and systems in the audit log, beside what Orchid's AI read, under your firm's rules."
+description: "Put your own agents and systems in the audit log, beside what Greyslate's AI read, under your firm's rules."
 ---
 
 The audit log shows what AI read and did in your firm's systems. Three ways feed it.
 
 | What happened | How it is recorded | Kind |
 | --- | --- | --- |
-| AI called your system **through Orchid** (a custom integration) | Orchid records it itself, item by item, after your rules | `ai.tool_call`, `read` |
-| A record **changed** in your system | your system pushes it, or Orchid reads it from a connected system | `system.record` |
+| AI called your system **through Greyslate** (a custom integration) | Greyslate records it itself, item by item, after your rules | `ai.tool_call`, `read` |
+| A record **changed** in your system | your system pushes it, or Greyslate reads it from a connected system | `system.record` |
 | **Your own agent** called your system directly | your agent sends it | `dev.tool_call` |
 
 ## Your agent called a system
@@ -30,13 +30,13 @@ Send a `dev.tool_call` for each call your agent makes to one of your systems, wi
 
 It counts as `activity` and `governance`. So:
 
-- it appears in the audit log's activity beside Orchid's own reads;
+- it appears in the audit log's activity beside Greyslate's own reads;
 - your firm's rules run on its `text`, and a match opens an alert as for an email;
 - it is searchable by people with access to the record.
 
 ## A system's changes
 
-If your system is already connected to Orchid as an integration, an admin can switch on recording for it in the console, with no code. Otherwise, push its changes:
+If your system is already connected to Greyslate as an integration, an admin can switch on recording for it in the console, with no code. Otherwise, push its changes:
 
 ```json
 {"kind": "system.record", "ref": "deal-442@2026-11-26T09:58:00Z", "occurred_at": "2026-11-26T09:58:00Z",

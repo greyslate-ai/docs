@@ -1,10 +1,10 @@
-# Orchid developer docs
+# Greyslate developer docs
 
-The public docs for Orchid's developer API: sending your own agents' and systems' events to Orchid,
+The public docs for Greyslate's developer API: sending your own agents' and systems' events to Greyslate,
 reading the record and your figures with code, and acting on what happens (webhooks, alerts, insight
 actions, AI employee runs). Built with [Mintlify](https://mintlify.com).
 
-The API itself is in `orchid-conductor` (`app/developer.py`, `app/sources.py`, `app/subscriptions.py`,
+The API itself is in `greyslate-conductor` (`app/developer.py`, `app/sources.py`, `app/subscriptions.py`,
 `app/events.py`); its engineering notes are `docs/developer-api.md` there. When the API changes, change
 these pages in the same week.
 

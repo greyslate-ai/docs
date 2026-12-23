@@ -10,7 +10,7 @@
 
 ## Terminology
 
-- "connection key" (`osk_...`), not "API key": an Orchid API key is a person's, for model calls.
+- "connection key" (`osk_...`), not "API key": a Greyslate API key is a person's, for model calls.
 - "event", "kind", "thread", "content", as in getting-started/concepts.mdx.
 - "counted", "estimated", "reported" for where a figure comes from.
 - Console locations in bold with › : **Admin › Developers**.
@@ -27,7 +27,7 @@
 
 ## Content boundaries
 
-- Document only what the developer API does today, read from orchid-conductor's code. Nothing planned.
+- Document only what the developer API does today, read from greyslate-conductor's code. Nothing planned.
 - No client names, no real people, no figures presented as real: examples are illustrations.
-- Nothing internal: no infrastructure, no Orchid's own deployment details, nothing from the private handbook.
+- Nothing internal: no infrastructure, no Greyslate's own deployment details, nothing from the private handbook.
 - The old model API, CLI, IDE integrations and self-hosting guides are retired; their URLs redirect.

@@ -3,9 +3,9 @@ title: "Your agents"
 description: "Report your own agents' runs, metrics and feedback, and count what their model calls cost."
 ---
 
-Orchid has built-in kinds for your firm's own agents, so every agent reads the same way in the console and in [`/v1/agents`](/read/metrics#agents), with no type to define. An agent exists as soon as an event names it in `attrs.agent`.
+Greyslate has built-in kinds for your firm's own agents, so every agent reads the same way in the console and in [`/v1/agents`](/read/metrics#agents), with no type to define. An agent exists as soon as an event names it in `attrs.agent`.
 
-Each run you send is counted as a task, the same way as the work of Orchid's own AI employees. Your agent then appears in Actions beside them, marked **Built by your team**, with the same results: tasks, people, accepted first time, corrections, hours saved, cost per task and how its answers failed, compared with the same work done without it. Its tasks also count in your firm's impact figures and in Insights. See [How runs are measured](#how-runs-are-measured).
+Each run you send is counted as a task, the same way as the work of Greyslate's own AI employees. Your agent then appears in Actions beside them, marked **Built by your team**, with the same results: tasks, people, accepted first time, corrections, hours saved, cost per task and how its answers failed, compared with the same work done without it. Its tasks also count in your firm's impact figures and in Insights. See [How runs are measured](#how-runs-are-measured).
 
 ## The kinds
 
@@ -18,17 +18,17 @@ One run of an agent. Send it when the run ends.
 | `agent` | required | the agent's name: letters, digits and `_ . : -` |
 | `status` | required | `ok`, `failed` or `cancelled` |
 | `duration_ms` | optional | how long it ran |
-| `model`, `input_tokens`, `output_tokens` | optional | for calls made outside Orchid |
-| `cost_usd` | optional | what the run cost outside Orchid (**reported**) |
+| `model`, `input_tokens`, `output_tokens` | optional | for calls made outside Greyslate |
+| `cost_usd` | optional | what the run cost outside Greyslate (**reported**) |
 | `minutes_saved` | optional | the minutes a person would have spent (**reported**) |
-| `work_type` | optional | the kind of work, by the name your firm uses in Orchid: `Comparable companies` |
+| `work_type` | optional | the kind of work, by the name your firm uses in Greyslate: `Comparable companies` |
 | `version` | optional | the agent's version, as you name it |
 | `variant` | optional | `a` or `b`, to compare a change on some of its runs |
 
 Also send:
 
 - `actor`: the person the run was for. Without it, the run counts to the agent's owner.
-- `title`: what the task was, in a line (`Price Acme against listed comparables`). Without it or `work_type`, Orchid cannot tell what kind of work the run did.
+- `title`: what the task was, in a line (`Price Acme against listed comparables`). Without it or `work_type`, Greyslate cannot tell what kind of work the run did.
 
 Counts as `activity` and `work`.
 
@@ -52,7 +52,7 @@ What a person said about the agent's work.
 | `score` | optional | |
 | `run` | optional | the run it is about, if you do not send the run id as `thread` |
 
-Send it when the person takes, corrects or rejects the result, even hours later. Without feedback, Orchid cannot tell whether a run's result was accepted.
+Send it when the person takes, corrects or rejects the result, even hours later. Without feedback, Greyslate cannot tell whether a run's result was accepted.
 
 Counts as `work`.
 
@@ -83,14 +83,14 @@ Send the run id as `thread` on every event of the run: its metrics, its tool cal
 
 ## Counting what model calls cost
 
-If your agent calls models through Orchid's gateway, send two headers on each call:
+If your agent calls models through Greyslate's gateway, send two headers on each call:
 
 | Header | |
 | --- | --- |
-| `X-Orchid-Agent` | the agent's name, as in `attrs.agent` |
-| `X-Orchid-Run` | the run id, as in `thread` |
+| `X-Greyslate-Agent` | the agent's name, as in `attrs.agent` |
+| `X-Greyslate-Run` | the run id, as in `thread` |
 
-Orchid then counts that run's model cost, and what routing saved. Your agent's own `cost_usd` stays apart, as **reported**.
+Greyslate then counts that run's model cost, and what routing saved. Your agent's own `cost_usd` stays apart, as **reported**.
 
 <CodeGroup>
 
@@ -98,21 +98,21 @@ Orchid then counts that run's model cost, and what routing saved. Your agent's o
 from openai import OpenAI
 
 def llm_for(run_id: str) -> OpenAI:
-    return OpenAI(base_url="https://app.orchid.ac/v1", api_key=os.environ["ORCHID_API_KEY"],
-                  default_headers={"X-Orchid-Agent": "pricer", "X-Orchid-Run": run_id})
+    return OpenAI(base_url="https://app.greyslate.ai/v1", api_key=os.environ["GREYSLATE_API_KEY"],
+                  default_headers={"X-Greyslate-Agent": "pricer", "X-Greyslate-Run": run_id})
 ```
 
 ```python Python (Anthropic SDK)
 from anthropic import Anthropic
 
 def llm_for(run_id: str) -> Anthropic:
-    return Anthropic(base_url="https://app.orchid.ac", api_key=os.environ["ORCHID_API_KEY"],
-                     default_headers={"X-Orchid-Agent": "pricer", "X-Orchid-Run": run_id})
+    return Anthropic(base_url="https://app.greyslate.ai", api_key=os.environ["GREYSLATE_API_KEY"],
+                     default_headers={"X-Greyslate-Agent": "pricer", "X-Greyslate-Run": run_id})
 ```
 
 </CodeGroup>
 
-The model calls use a person's Orchid API key, not a app key: the call is that person's, under their limits and budget. A header that is not well formed (an agent name with spaces, a run id over 200 characters) is left out rather than refusing the call.
+The model calls use a person's Greyslate API key, not a app key: the call is that person's, under their limits and budget. A header that is not well formed (an agent name with spaces, a run id over 200 characters) is left out rather than refusing the call.
 
 ## How runs are measured
 
@@ -122,8 +122,8 @@ The model calls use a person's Orchid API key, not a app key: the call is that p
 | Accepted first time | feedback: `accepted` with no `corrected` before it |
 | Corrections | how many `corrected` feedback events the run got |
 | Given up | `rejected`, or a run whose `status` is `failed` |
-| Hours saved | Orchid's estimate of the minutes the work takes by hand (your firm's benchmark for that kind of work, where an admin set one), less the run's time. Your `minutes_saved` is shown beside it, never added in. |
-| Cost per task | the run's model calls through Orchid (`X-Orchid-Run`) |
+| Hours saved | Greyslate's estimate of the minutes the work takes by hand (your firm's benchmark for that kind of work, where an admin set one), less the run's time. Your `minutes_saved` is shown beside it, never added in. |
+| Cost per task | the run's model calls through Greyslate (`X-Greyslate-Run`) |
 | How answers failed | the `note` on corrected and rejected feedback |
 | Without it | the same kind of work done in your firm with no agent |
 | A against B | runs by `variant` |
@@ -137,12 +137,12 @@ In Actions, an admin can set an agent's owner, the team it works for and its usu
 What an agent is called, who owns it and which team it serves:
 
 ```bash
-curl -X PUT https://app.orchid.ac/v1/agents/pricer \
-  -H "Authorization: Bearer $ORCHID_KEY" -H "Content-Type: application/json" \
+curl -X PUT https://app.greyslate.ai/v1/agents/pricer \
+  -H "Authorization: Bearer $GREYSLATE_KEY" -H "Content-Type: application/json" \
   -d '{"title": "Deal pricer", "owner": "j.smith@yourfirm.com", "team": "Credit", "description": "Prices deals against comparables."}'
 ```
 
-Scope: `events:write`. `owner` is the email of one of your firm's people in Orchid: runs sent with no person count to them. `team` is the name of one of your firm's teams. Either is refused if Orchid does not know it.
+Scope: `events:write`. `owner` is the email of one of your firm's people in Greyslate: runs sent with no person count to them. `team` is the name of one of your firm's teams. Either is refused if Greyslate does not know it.
 
 ## Reading the figures
 

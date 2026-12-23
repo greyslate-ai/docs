@@ -15,8 +15,8 @@ Insights turns what it finds into actions: move a template, train a team, build 
 `status` is `open`, `doing`, `done` or `dropped`. `owner_user_id` is someone in your firm. `due_date` is `YYYY-MM-DD`.
 
 ```bash
-curl -X PATCH https://app.orchid.ac/v1/insights/actions/$ACTION_ID \
-  -H "Authorization: Bearer $ORCHID_KEY" -H "Content-Type: application/json" \
+curl -X PATCH https://app.greyslate.ai/v1/insights/actions/$ACTION_ID \
+  -H "Authorization: Bearer $GREYSLATE_KEY" -H "Content-Type: application/json" \
   -d '{"status": "done", "note": "Shipped in JIRA-4412"}'
 ```
 

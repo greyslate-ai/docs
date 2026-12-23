@@ -1,11 +1,11 @@
 ---
 title: "Event types"
-description: "Define your firm's own kinds of event: their fields, and what Orchid does with them."
+description: "Define your firm's own kinds of event: their fields, and what Greyslate does with them."
 ---
 
 Your own kinds are named `x.<name>`, in lower case letters, digits and `_`, with dots between parts: `x.agents.run`, `x.deal_desk.approval`. An event of a kind nobody defined is refused.
 
-Define them in **Developers › Data types**, or with the admin API (a console session or an admin's Orchid API key):
+Define them in **Developers › Data types**, or with the admin API (a console session or an admin's Greyslate API key):
 
 | | |
 | --- | --- |
@@ -37,7 +37,7 @@ A key reads the same list with `GET /v1/record/kinds`.
 | --- | --- | --- |
 | `title` | required | how the console names it |
 | `schema` | optional | the fields `attrs` may carry. Each has a `type`: `string`, `integer`, `number`, `boolean`, `array` or `object`. `required` lists those every event must have. Field names are lower case letters, digits and `_`. |
-| `counts_as` | optional | what Orchid does with it, below |
+| `counts_as` | optional | what Greyslate does with it, below |
 
 Fields not in the schema are allowed and kept. A field in the schema with the wrong type is refused.
 
@@ -58,4 +58,4 @@ A type that any event uses cannot be removed, because events are never deleted a
 
 ## Built-in kinds
 
-Orchid's own kinds (`ai.message`, `mail.message`, `rule.matched`...) cannot be changed. See [Event kinds](/reference/event-kinds).
+Greyslate's own kinds (`ai.message`, `mail.message`, `rule.matched`...) cannot be changed. See [Event kinds](/reference/event-kinds).

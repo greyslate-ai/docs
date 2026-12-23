@@ -1,9 +1,9 @@
 ---
-title: "Orchid developer API"
-description: "Send your own agents' and systems' events to Orchid, read your record and your figures with code, and act on what happens."
+title: "Greyslate developer API"
+description: "Send your own agents' and systems' events to Greyslate, read your record and your figures with code, and act on what happens."
 ---
 
-Orchid records everything that happens with AI at your firm: conversations in Claude, ChatGPT and Orchid itself, model calls, what the AI read in your systems, and, where your firm records them, email, chat, meetings and files. Governance runs your rules on that record, and Insights turns it into cost, savings and time saved.
+Greyslate records everything that happens with AI at your firm: conversations in Claude, ChatGPT and Greyslate itself, model calls, what the AI read in your systems, and, where your firm records them, email, chat, meetings and files. Governance runs your rules on that record, and Insights turns it into cost, savings and time saved.
 
 The developer API lets your own code take part. It does three things.
 
@@ -29,7 +29,7 @@ flowchart LR
     D[Dashboards and jobs]
     C[Case system]
   end
-  subgraph orchid[Orchid]
+  subgraph greyslate[Greyslate]
     W["POST /v1/events"]
     F[("The record<br/>events, contents")]
     R[Read and act routes]
@@ -47,7 +47,7 @@ flowchart LR
   C -- act with a key --> R
 ```
 
-Everything goes through one record, kept where the rest of your firm's records are: on Orchid's cloud, or in your own database on a firm VM or on premises. Governance, Insights and the archive read your events without any code written for them.
+Everything goes through one record, kept where the rest of your firm's records are: on Greyslate's cloud, or in your own database on a firm VM or on premises. Governance, Insights and the archive read your events without any code written for them.
 
 ## Start here
 
@@ -64,5 +64,5 @@ Everything goes through one record, kept where the rest of your firm's records a
 </Steps>
 
 <Note>
-  The developer API never sends, edits or deletes email, chat messages or calendar items. Acting means changing Orchid's own state: alerts, insight actions and AI employee runs.
+  The developer API never sends, edits or deletes email, chat messages or calendar items. Acting means changing Greyslate's own state: alerts, insight actions and AI employee runs.
 </Note>
