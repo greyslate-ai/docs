@@ -20,15 +20,15 @@ Every app's webhooks are on its page under **Developers › Apps**: add an endpo
 ## Subscribe
 
 ```bash
-curl -X POST https://app.orchid.ac/v1/webhooks \
-  -H "Authorization: Bearer $ORCHID_KEY" -H "Content-Type: application/json" \
-  -d '{"url": "https://cases.yourfirm.com/orchid",
+curl -X POST https://app.greyslate.ai/v1/webhooks \
+  -H "Authorization: Bearer $GREYSLATE_KEY" -H "Content-Type: application/json" \
+  -d '{"url": "https://cases.yourfirm.com/greyslate",
        "kinds": ["alert.changed", "dev.agent.run"],
        "match": {"attrs.status": "failed"}}'
 ```
 
 ```json
-{"id": "8a3f…", "url": "https://cases.yourfirm.com/orchid", "kinds": ["alert.changed", "dev.agent.run"],
+{"id": "8a3f…", "url": "https://cases.yourfirm.com/greyslate", "kinds": ["alert.changed", "dev.agent.run"],
  "match": {"attrs.status": "failed"}, "status": "active", "failures": 0,
  "secret": "whsec_4be0…"}
 ```
@@ -45,18 +45,18 @@ Up to 20 webhooks an app.
 
 ### What a key may subscribe to
 
-Without `record:read`, a key hears Orchid's own changes (alerts, rule matches, budgets, insight actions, tasks, AI employee runs) and the events its own app sent. Anything else, such as email, chat or model calls, needs `record:read`.
+Without `record:read`, a key hears Greyslate's own changes (alerts, rule matches, budgets, insight actions, tasks, AI employee runs) and the events its own app sent. Anything else, such as email, chat or model calls, needs `record:read`.
 
 ## A delivery
 
 ```
-POST https://cases.yourfirm.com/orchid
+POST https://cases.yourfirm.com/greyslate
 Content-Type: application/json
-User-Agent: Orchid-Webhooks/1
-Orchid-Event-Id: 019378a2-6f40-7c1e-9a3b-5d2e8f1a4b6c
-Orchid-Event-Kind: alert.changed
-Orchid-Subscription-Id: 8a3f…
-Orchid-Signature: t=1795716000,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
+User-Agent: Greyslate-Webhooks/1
+Greyslate-Event-Id: 019378a2-6f40-7c1e-9a3b-5d2e8f1a4b6c
+Greyslate-Event-Kind: alert.changed
+Greyslate-Subscription-Id: 8a3f…
+Greyslate-Signature: t=1795716000,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
 ```
 
 ```json
@@ -71,7 +71,7 @@ Orchid-Signature: t=1795716000,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56
 
 ## Verify every delivery
 
-`Orchid-Signature` is `t=<unix seconds>,v1=<hex>`, where the hex is HMAC-SHA256 of `"<t>.<raw body>"` with your secret. Recompute it over the **raw** body, compare in constant time, and refuse a timestamp more than five minutes old.
+`Greyslate-Signature` is `t=<unix seconds>,v1=<hex>`, where the hex is HMAC-SHA256 of `"<t>.<raw body>"` with your secret. Recompute it over the **raw** body, compare in constant time, and refuse a timestamp more than five minutes old.
 
 <CodeGroup>
 
@@ -108,7 +108,7 @@ export function verify(secret: string, body: string, header: string, tolerance =
 ## Answering, retries and pauses
 
 - Answer with any `2xx` within 10 seconds. Redirects are not followed.
-- **At least once.** A delivery may arrive more than once: dedupe on `Orchid-Event-Id`.
+- **At least once.** A delivery may arrive more than once: dedupe on `Greyslate-Event-Id`.
 - **Order** is not guaranteed. Use `occurred_at`.
 - A failed delivery is retried after 1 minute, 5 minutes, 30 minutes, 2 hours, 12 hours and 24 hours.
 - After the last try, the delivery is given up and the webhook is **paused**. A `webhook.failed` event is recorded and your firm's admins are told in the console. Nothing more is queued while it is paused.
@@ -121,18 +121,18 @@ from fastapi import FastAPI, Request, Response
 import httpx
 
 app = FastAPI()
-ORCHID = httpx.Client(base_url="https://app.orchid.ac/v1", headers={"Authorization": f"Bearer {KEY}"})
+GREYSLATE = httpx.Client(base_url="https://app.greyslate.ai/v1", headers={"Authorization": f"Bearer {KEY}"})
 
-@app.post("/orchid")
-async def orchid(request: Request):
+@app.post("/greyslate")
+async def greyslate(request: Request):
     body = await request.body()
-    if not verify(SECRET, body, request.headers.get("Orchid-Signature", "")):
+    if not verify(SECRET, body, request.headers.get("Greyslate-Signature", "")):
         return Response(status_code=401)
     ev = await request.json()
     if ev["kind"] == "alert.changed" and ev["attrs"].get("action") == "opened":
         alert_id = ev["attrs"]["alert_id"]
-        case = cases.open(title=f"Orchid alert {alert_id}")              # your own case system
-        ORCHID.post(f"/governance/alerts/{alert_id}/comment", json={"note": f"Case {case.id} opened"})
+        case = cases.open(title=f"Greyslate alert {alert_id}")              # your own case system
+        GREYSLATE.post(f"/governance/alerts/{alert_id}/comment", json={"note": f"Case {case.id} opened"})
     return Response(status_code=200)
 ```
 

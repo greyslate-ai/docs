@@ -1,6 +1,6 @@
 ---
 title: "Concepts"
-description: "Events, kinds, people, threads, contents, and how Orchid labels its numbers."
+description: "Events, kinds, people, threads, contents, and how Greyslate labels its numbers."
 ---
 
 ## Events
@@ -9,7 +9,7 @@ Everything that happens is one **event**: an AI message, a model call, an email 
 
 | Field | |
 | --- | --- |
-| `id` | Orchid's id for the event |
+| `id` | Greyslate's id for the event |
 | `kind` | what happened, such as `mail.message` or `x.deal_desk.approval` |
 | `occurred_at` | when it happened, at the source |
 | `ref` | the source's own id for it. The same thing sent twice is one event. |
@@ -22,11 +22,11 @@ Everything that happens is one **event**: an AI message, a model call, an email 
 | `content_id` | what was said or read (see [Contents](#contents)) |
 | `attrs` | small, kind-specific fields: model, tokens, cost, status, labels |
 
-**Events are append-only.** Nobody can change or delete one, Orchid included. To correct an event, send a new one that says so.
+**Events are append-only.** Nobody can change or delete one, Greyslate included. To correct an event, send a new one that says so.
 
 ## Kinds
 
-A kind is namespaced by a dot. Orchid ships the **built-in** kinds (see [Event kinds](/reference/event-kinds)), and your firm adds its **own**, always starting with `x.`. Every write is checked against its kind's schema, and a kind nobody defined is refused, so the record stays clean.
+A kind is namespaced by a dot. Greyslate ships the **built-in** kinds (see [Event kinds](/reference/event-kinds)), and your firm adds its **own**, always starting with `x.`. Every write is checked against its kind's schema, and a kind nobody defined is refused, so the record stays clean.
 
 Each kind says what it **counts as**:
 
@@ -37,7 +37,7 @@ Each kind says what it **counts as**:
 
 ## People
 
-Events name **people**, not accounts. A person may have an Orchid login (a member), be in your directory without one (an employee), or be someone outside the firm. When you send an event, you name people by email, by an employee id Orchid has learnt, or by an Orchid person id. See [People](/send/events#people).
+Events name **people**, not accounts. A person may have a Greyslate login (a member), be in your directory without one (an employee), or be someone outside the firm. When you send an event, you name people by email, by an employee id Greyslate has learnt, or by a Greyslate person id. See [People](/send/events#people).
 
 ## Threads
 
@@ -45,18 +45,18 @@ A thread groups events that belong together: a conversation, an email thread, a 
 
 ## Contents
 
-What was said or read is a **content**. The same text is kept once, however many events cite it. When you send an event with `text`, Orchid makes the content for you. For a long document cited by many events, [upload it once](/send/contents) and cite its `content_id`.
+What was said or read is a **content**. The same text is kept once, however many events cite it. When you send an event with `text`, Greyslate makes the content for you. For a long document cited by many events, [upload it once](/send/contents) and cite its `content_id`.
 
 Contents are what search, Ask and your rules read. Webhooks never carry them.
 
 ## Counted, estimated and reported
 
-Every figure Orchid gives you says where it came from:
+Every figure Greyslate gives you says where it came from:
 
 | Label | Means | Examples |
 | --- | --- | --- |
-| **counted** | facts from rows Orchid wrote itself | spend, routing savings, model calls, runs, alerts |
-| **estimated** | from Orchid's own model | the minutes a task would have taken by hand |
+| **counted** | facts from rows Greyslate wrote itself | spend, routing savings, model calls, runs, alerts |
+| **estimated** | from Greyslate's own model | the minutes a task would have taken by hand |
 | **reported** | what your firm sent | your agent's own `cost_usd` and `minutes_saved` |
 
 Reported figures are always shown apart and never added into a counted total.

@@ -14,8 +14,8 @@ A key with `runs:write` starts runs of your firm's AI employees: when a deal ent
 | `POST /v1/agent/runs/{id}/answer` | `{"answer": "..."}` at a pause |
 
 ```bash
-curl -X POST https://app.orchid.ac/v1/agent/runs \
-  -H "Authorization: Bearer $ORCHID_KEY" -H "Content-Type: application/json" \
+curl -X POST https://app.greyslate.ai/v1/agent/runs \
+  -H "Authorization: Bearer $GREYSLATE_KEY" -H "Content-Type: application/json" \
   -d '{"input": "Screen the Acme Corp teaser in the data room against our credit policy.", "wait": 60}'
 ```
 
@@ -26,9 +26,9 @@ Each status change is an `employee.run` event (`attrs`: `employee_id`, `run_id`,
 ## Making the key
 
 ```bash
-curl -X POST https://app.orchid.ac/v1/org/connections/$CONNECTION_ID/keys \
-  -H "Authorization: Bearer $ORCHID_ADMIN_TOKEN" -H "Content-Type: application/json" \
-  -d '{"scopes": ["runs:write"], "run_as": "<their Orchid user id>", "expires_in_days": 90}'
+curl -X POST https://app.greyslate.ai/v1/org/connections/$CONNECTION_ID/keys \
+  -H "Authorization: Bearer $GREYSLATE_ADMIN_TOKEN" -H "Content-Type: application/json" \
+  -d '{"scopes": ["runs:write"], "run_as": "<their Greyslate user id>", "expires_in_days": 90}'
 ```
 
 A key with `runs:write` and no `run_as` is refused when made. `run_as` must be someone in your firm.

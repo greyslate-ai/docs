@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Orchid",
+  "name": "Greyslate",
   "colors": {
     "primary": "#89C4E1",
     "light": "#a8d4ea",
@@ -31,13 +31,13 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:hello@orchid.ac"
+        "href": "mailto:hello@greyslate.ai"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Open the console",
-      "href": "https://app.orchid.ac"
+      "href": "https://app.greyslate.ai"
     }
   },
   "navigation": {
@@ -99,7 +99,7 @@
       "anchors": [
         {
           "anchor": "Dashboard",
-          "href": "https://app.orchid.ac",
+          "href": "https://app.greyslate.ai",
           "icon": "gauge",
           "color": {
             "light": "#1d4ed8",
@@ -108,7 +108,7 @@
         },
         {
           "anchor": "Support",
-          "href": "mailto:hello@orchid.ac",
+          "href": "mailto:hello@greyslate.ai",
           "icon": "envelope",
           "color": {
             "light": "#64748b",
@@ -167,7 +167,7 @@
   },
   "footer": {
     "socials": {
-      "linkedin": "https://uk.linkedin.com/company/orchidtechnologies"
+      "linkedin": "https://uk.linkedin.com/company/greyslatetechnologies"
     }
   }
 }

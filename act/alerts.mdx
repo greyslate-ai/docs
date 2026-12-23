@@ -11,7 +11,7 @@ Scope: `alerts:write`.
 
 | Action | Body | |
 | --- | --- | --- |
-| `assign` | `{"assignee": "<Orchid user id>" \| null, "note"?}` | to someone in your firm, or to no one. A new alert moves to `in_review`. |
+| `assign` | `{"assignee": "<Greyslate user id>" \| null, "note"?}` | to someone in your firm, or to no one. A new alert moves to `in_review`. |
 | `status` | `{"status": "new" \| "in_review" \| "escalated", "note"?}` | reopening a closed alert needs a `note` saying why |
 | `comment` | `{"note": "..."}` | |
 | `close` | `{"disposition": "no_issue" \| "false_positive" \| "breach", "note"?, "rules"?}` | a breach needs a `note`. `rules` gives a different reason for one of the alert's rules: `{"<rule id>": "false_positive"}` |
@@ -23,7 +23,7 @@ A key cannot sign off. If your firm asks for a second reviewer on escalated aler
 Each change shows in the alert's history as made by your app.
 
 ```bash
-curl -X POST https://app.orchid.ac/v1/governance/alerts/$ALERT_ID/comment \
-  -H "Authorization: Bearer $ORCHID_KEY" -H "Content-Type: application/json" \
+curl -X POST https://app.greyslate.ai/v1/governance/alerts/$ALERT_ID/comment \
+  -H "Authorization: Bearer $GREYSLATE_KEY" -H "Content-Type: application/json" \
   -d '{"note": "Case CMP-2291 opened in ServiceNow"}'
 ```

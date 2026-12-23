@@ -50,8 +50,8 @@ A **test key** is for building against a live install. What it sends is recorded
 In the console, open the app under **Developers › Apps** and choose **New key**. Or with the admin API (a console session):
 
 ```bash
-curl -X POST https://app.orchid.ac/v1/org/connections/$APP_ID/keys \
-  -H "Authorization: Bearer $ORCHID_ADMIN_TOKEN" \
+curl -X POST https://app.greyslate.ai/v1/org/connections/$APP_ID/keys \
+  -H "Authorization: Bearer $GREYSLATE_ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"scopes": ["cost:read", "metrics:read", "webhooks:manage"], "expires_in_days": 365}'
 ```
@@ -66,7 +66,7 @@ curl -X POST https://app.orchid.ac/v1/org/connections/$APP_ID/keys \
 | --- | --- | --- |
 | `scopes` | optional | the scopes beyond the defaults |
 | `expires_in_days` | optional | 1 to 730. The key stops working by itself then. Omit for a key that does not expire. |
-| `run_as` | with `runs:write` only | the Orchid user id of the person AI employee runs started with this key run as |
+| `run_as` | with `runs:write` only | the Greyslate user id of the person AI employee runs started with this key run as |
 | `test` | optional | `true` for a [test key](#test-keys) (no scopes beyond the defaults) |
 
 ## Rotation and revocation

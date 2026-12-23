@@ -3,14 +3,14 @@ title: "Quickstart"
 description: "Send an event from your own agent, read it back, and see what it cost, in ten minutes."
 ---
 
-You need to be an admin or a **developer** in your firm's Orchid (an admin gives the Developer role in the org chart). After that, everything runs with the key.
+You need to be an admin or a **developer** in your firm's Greyslate (an admin gives the Developer role in the org chart). After that, everything runs with the key.
 
 ## 1. Make an app
 
-Each thing you build on Orchid is an **app**. Go to **Developers › Apps › New app**, pick its type -- **Agent** for this quickstart -- name it, such as "Pricing agent", and choose whose work it is. You get its first key (`osk_...`). Copy it now: Orchid keeps only a fingerprint, so it cannot be shown again.
+Each thing you build on Greyslate is an **app**. Go to **Developers › Apps › New app**, pick its type -- **Agent** for this quickstart -- name it, such as "Pricing agent", and choose whose work it is. You get its first key (`osk_...`). Copy it now: Greyslate keeps only a fingerprint, so it cannot be shown again.
 
 ```bash
-export ORCHID_KEY=osk_...
+export GREYSLATE_KEY=osk_...
 ```
 
 The type says what the app may send: an Agent sends its runs (`dev.agent.*`) and your own kinds. See [Apps](/getting-started/apps).
@@ -24,8 +24,8 @@ The type says what the app may send: an Agent sends its runs (`dev.agent.*`) and
 Your own kinds are named `x.<something>`, in lower case. Go to **Developers › Data types › New type**, or call the admin API with your console session:
 
 ```bash
-curl -X PUT https://app.orchid.ac/v1/org/event-types/x.deal_desk.approval \
-  -H "Authorization: Bearer $ORCHID_ADMIN_TOKEN" \
+curl -X PUT https://app.greyslate.ai/v1/org/event-types/x.deal_desk.approval \
+  -H "Authorization: Bearer $GREYSLATE_ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
         "title": "Deal desk approval",
@@ -36,15 +36,15 @@ curl -X PUT https://app.orchid.ac/v1/org/event-types/x.deal_desk.approval \
       }'
 ```
 
-`counts_as` decides what Orchid does with them without further code: `governance` means your firm's rules run on their text. See [Data types](/send/event-types). **Test an example** on that page tells you whether an event would be accepted, without recording it.
+`counts_as` decides what Greyslate does with them without further code: `governance` means your firm's rules run on their text. See [Data types](/send/event-types). **Test an example** on that page tells you whether an event would be accepted, without recording it.
 
 To report only your agents' runs, skip this step: the built-in [agent kinds](/send/agents) need no definition.
 
 ## 3. Send events
 
 ```bash
-curl https://app.orchid.ac/v1/events \
-  -H "Authorization: Bearer $ORCHID_KEY" \
+curl https://app.greyslate.ai/v1/events \
+  -H "Authorization: Bearer $GREYSLATE_KEY" \
   -H "Content-Type: application/json" \
   -d '{"events": [
         {"kind": "dev.agent.run", "ref": "run-8812", "occurred_at": "2026-11-26T10:00:00Z",
@@ -66,26 +66,26 @@ Send the same batch again and you get `{"recorded": 0, "duplicates": 2}`: an eve
 ## 4. Read it back
 
 ```bash
-curl "https://app.orchid.ac/v1/events?kinds=dev.agent.run" -H "Authorization: Bearer $ORCHID_KEY"
+curl "https://app.greyslate.ai/v1/events?kinds=dev.agent.run" -H "Authorization: Bearer $GREYSLATE_KEY"
 ```
 
 The events also appear in the console: on the app's page, in the audit log, in people's activity, and under your rules. Every request you make is in **Developers › Logs**; a refused one keeps what you sent for 30 days, so you can see why.
 
 ## 5. See what your agent cost
 
-When your agent calls models through Orchid's gateway, add two headers, and Orchid counts what each run cost:
+When your agent calls models through Greyslate's gateway, add two headers, and Greyslate counts what each run cost:
 
 ```python
 from openai import OpenAI
 
-llm = OpenAI(base_url="https://app.orchid.ac/v1", api_key=ORCHID_API_KEY,
-             default_headers={"X-Orchid-Agent": "pricer", "X-Orchid-Run": "run-8812"})
+llm = OpenAI(base_url="https://app.greyslate.ai/v1", api_key=GREYSLATE_API_KEY,
+             default_headers={"X-Greyslate-Agent": "pricer", "X-Greyslate-Run": "run-8812"})
 ```
 
 Then, with a key that has `metrics:read`:
 
 ```bash
-curl https://app.orchid.ac/v1/agents/pricer -H "Authorization: Bearer $ORCHID_KEY"
+curl https://app.greyslate.ai/v1/agents/pricer -H "Authorization: Bearer $GREYSLATE_KEY"
 ```
 
 See [Agents](/send/agents) and [Cost and savings](/read/cost).

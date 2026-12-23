@@ -41,15 +41,15 @@ Besides your own `x.*` kinds, a key may send:
 | `dev.tool_call` | [your agent calling one of your systems](/send/audit-record) |
 | `system.record` | [a record that changed in one of your systems](/send/audit-record#a-systems-changes) |
 
-Every other built-in kind is written only by Orchid itself.
+Every other built-in kind is written only by Greyslate itself.
 
 ## People
 
 `actor` and each of `people` can be:
 
-- **an email address**: `"j.smith@yourfirm.com"`. The usual one. The first time Orchid sees an address, it becomes a person. If it is the address of someone who uses Orchid, it is the same person.
-- **an employee id Orchid has learnt**: `"E-1042"`. To teach it, send the email and the id together once: `{"email": "j.smith@yourfirm.com", "employee_id": "E-1042"}`. From then on the id alone is enough.
-- **an Orchid person id** (a UUID), or `{"user_id": "..."}` for an Orchid login.
+- **an email address**: `"j.smith@yourfirm.com"`. The usual one. The first time Greyslate sees an address, it becomes a person. If it is the address of someone who uses Greyslate, it is the same person.
+- **an employee id Greyslate has learnt**: `"E-1042"`. To teach it, send the email and the id together once: `{"email": "j.smith@yourfirm.com", "employee_id": "E-1042"}`. From then on the id alone is enough.
+- **a Greyslate person id** (a UUID), or `{"user_id": "..."}` for a Greyslate login.
 
 An id that names nobody is refused rather than guessed, because a mistyped id should not become a new person.
 
@@ -91,8 +91,8 @@ The same `ref` sent by two of your connections is two events. When you read even
 ```python Python
 import os, time, httpx
 
-URL = "https://app.orchid.ac/v1/events"
-KEY = os.environ["ORCHID_KEY"]
+URL = "https://app.greyslate.ai/v1/events"
+KEY = os.environ["GREYSLATE_KEY"]
 
 
 def send(events: list[dict]) -> dict:
@@ -118,23 +118,23 @@ def send(events: list[dict]) -> dict:
                 totals["duplicates"] += got["duplicates"]
                 break
             else:
-                raise RuntimeError("Orchid did not take the batch; send it again later")
+                raise RuntimeError("Greyslate did not take the batch; send it again later")
     return totals
 ```
 
 ```ts TypeScript
-const URL = "https://app.orchid.ac/v1/events";
-const KEY = process.env.ORCHID_KEY!;
+const URL = "https://app.greyslate.ai/v1/events";
+const KEY = process.env.GREYSLATE_KEY!;
 
 type Who = string | { email?: string; employee_id?: string; user_id?: string };
-type OrchidEvent = {
+type GreyslateEvent = {
   kind: string; ref: string; occurred_at: string;
   actor?: Who; people?: Who[]; external?: string[];
   thread?: string; title?: string; text?: string; content_id?: string;
   attrs?: Record<string, unknown>;
 };
 
-export async function send(events: OrchidEvent[]) {
+export async function send(events: GreyslateEvent[]) {
   const totals = { recorded: 0, duplicates: 0 };
   for (let i = 0; i < events.length; i += 1000) {
     const body = JSON.stringify({ events: events.slice(i, i + 1000) });
@@ -151,7 +151,7 @@ export async function send(events: OrchidEvent[]) {
         break;
       }
       if (r && r.status === 400) throw new Error((await r.json()).error.message);
-      if (attempt >= 4) throw new Error(`Orchid did not take the batch (${r?.status ?? "no answer"})`);
+      if (attempt >= 4) throw new Error(`Greyslate did not take the batch (${r?.status ?? "no answer"})`);
       await new Promise((ok) => setTimeout(ok, 2 ** attempt * 1000));
     }
   }
